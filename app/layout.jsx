@@ -8,6 +8,7 @@ const heading = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--f
 const special = Doto({ subsets: ["latin"], variable: "--font-special", display: "swap" });
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://aivid-aca.vercel.app"),
   title: "Learn Stark AI Video Academy — Master AI Video Creation Today",
   openGraph: { images: [{ url: "/logo-full.webp", width: 1672, height: 941 }] },
   description:

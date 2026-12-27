@@ -227,7 +227,7 @@ button { font: inherit; cursor: pointer; }
 .section-heading {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: flex-end;
   margin-bottom: 27px;
   gap: 20px;
 }
