@@ -1302,3 +1302,6 @@ section[id], [id="top"] { scroll-margin-top: 92px; }
   .course-grid .course-bottom { flex-direction: column; align-items: stretch; gap: 12px; }
   .course-grid .course-bottom .btn { width: 100%; text-align: center; }
 }
+
+/* preview card: show the whole video (portrait or landscape) inside the card instead of cropping it; covers/stills still fill the card */
+.cv-player video { object-fit: contain; background: #000; }
