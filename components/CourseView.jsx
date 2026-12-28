@@ -23,6 +23,17 @@ export default function CourseView({ course, outline, modules = [], files, plans
   const firstPreview = Math.max(0, outline.findIndex((l) => l.is_preview && l.has_video));
   const hasPreview = outline.some((l) => l.is_preview && l.has_video);
   const [idx, setIdx] = useState(firstPreview);
+  const [portrait, setPortrait] = useState(false); // a vertical video gets a vertical card so nothing is cropped
+  const playerRef = useRef(null);
+  // runs whenever the video changes; also covers a video that finished loading before this page was ready
+  useEffect(() => {
+    const v = playerRef.current?.querySelector("video");
+    if (!v) { setPortrait(false); return; }
+    const check = () => setPortrait(v.videoHeight > v.videoWidth);
+    if (v.readyState >= 1) check();
+    v.addEventListener("loadedmetadata", check);
+    return () => v.removeEventListener("loadedmetadata", check);
+  });
   const [locked, setLocked] = useState(null); // the lesson the visitor tried to open
   const [url, setUrl] = useState(null);
   const [owned, setOwned] = useState(false);
@@ -152,7 +163,7 @@ export default function CourseView({ course, outline, modules = [], files, plans
 
       <section className="cp-block">
         <div className="cv-layout">
-          <div className="cv-player">
+          <div ref={playerRef} className={`cv-player${portrait ? " portrait" : ""}`}>
             {locked ? (
               <div className="cv-lock">
                 <Icon name="lock" size={30} />

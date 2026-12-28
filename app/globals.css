@@ -1305,3 +1305,6 @@ section[id], [id="top"] { scroll-margin-top: 92px; }
 
 /* preview card: show the whole video (portrait or landscape) inside the card instead of cropping it; covers/stills still fill the card */
 .cv-player video { object-fit: contain; background: #000; }
+
+/* vertical video: a tall card that matches the video (never wider than the column, never taller than the screen) */
+.cv-player.portrait { aspect-ratio: 9 / 16; width: min(100%, calc(72vh * 9 / 16)); margin-inline: auto; }
