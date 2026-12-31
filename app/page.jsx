@@ -35,7 +35,7 @@ const categories = [
 // Curriculum showcase only: no prices here. Buying happens in the pricing plans below.
 const showcase = [
   { title: "AI Video Discovery", desc: "The fundamentals of AI video: tools, prompts and your first videos.", tier: "Discovery Plan", tag: "Best Seller", tagIcon: "trophy", image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800" },
-  { title: "AI Movie Starter", desc: "Create your first cinematic AI movie, step by step.", tier: "Starter Plan", tag: "Starter", tagIcon: "bolt", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800" },
+  { title: "AI UGC Starter", slug: "ai-movie-starter", desc: "Make UGC-style AI ads: talking creators, product demos and unboxings, step by step.", tier: "Starter Plan", tag: "Starter", tagIcon: "bolt", image: "/courses/ugc-starter.jpg" },
   { title: "AI Video Mastery", desc: "Master professional AI video creation.", tier: "Complete Course", tag: "Popular", tagIcon: "flame", image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800" },
   { title: "Complete AI Video Bundle", desc: "All essential tutorials in one package.", tier: "Premium Bundle", tag: "Best Value", tagIcon: "gem", image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800" }
 ];
@@ -141,7 +141,7 @@ export default async function Home() {
               const tier = planCards.find((x) => x.name === course.tier);
               return (
               <article className="course-card" key={course.title} data-reveal style={{ "--d": `${i * 120}ms` }}>
-                <Link className="card-cover" href={slugs[course.title.toLowerCase()] ? `/courses/${slugs[course.title.toLowerCase()]}` : "#pricing"} aria-label={`Open ${course.title}`} tabIndex={-1} />
+                <Link className="card-cover" href={course.slug ? `/courses/${course.slug}` : slugs[course.title.toLowerCase()] ? `/courses/${slugs[course.title.toLowerCase()]}` : "#pricing"} aria-label={`Open ${course.title}`} tabIndex={-1} />
                 <div className="course-image">
                   <MotionThumb src={course.image} alt={course.title} shape="wide" delay={i * 2} />
                   <span className="course-tag"><TagIcon name={course.tagIcon} />{course.tag}</span>
@@ -156,7 +156,7 @@ export default async function Home() {
                       <strong>{tier.price}</strong>
                       <small>Included in {tier.name}</small>
                     </div>
-                    <Link href={slugs[course.title.toLowerCase()] ? `/courses/${slugs[course.title.toLowerCase()]}` : "#pricing"} className="btn btn-primary">Preview Curriculum</Link>
+                    <Link href={course.slug ? `/courses/${course.slug}` : slugs[course.title.toLowerCase()] ? `/courses/${slugs[course.title.toLowerCase()]}` : "#pricing"} className="btn btn-primary">Preview Curriculum</Link>
                   </div>
                 </div>
               </article>

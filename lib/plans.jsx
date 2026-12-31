@@ -25,11 +25,11 @@ const plans = [
   },
   {
     name: "Starter Plan", price: 15950, featured: false, icon: "bolt", caption: "One-time payment · 31-day access",
-    items: ["The AI Movie Starter course: create cinematic AI movies (Video + PDF)", "31-day access"]
+    items: ["The AI UGC Starter course: make UGC-style AI ads and product videos (Video + PDF)", "31-day access"]
   },
   {
     name: "Complete Course", price: 30600, featured: true, icon: null, caption: "Best value · 31-day access",
-    items: ["Full access to AI Movie Starter & AI Video Mastery + resources", "31-day access"]
+    items: ["Full access to AI UGC Starter & AI Video Mastery + resources", "31-day access"]
   },
   {
     name: "Premium Bundle", price: 248000, featured: false, icon: "gem", caption: "One-time payment · lifetime access",
