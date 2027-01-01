@@ -1308,3 +1308,8 @@ section[id], [id="top"] { scroll-margin-top: 92px; }
 
 /* vertical video: a tall card that matches the video (never wider than the column, never taller than the screen) */
 .cv-player.portrait { aspect-ratio: 9 / 16; width: min(100%, calc(72vh * 9 / 16)); margin-inline: auto; }
+
+/* WhatsApp chat button (public pages only; shows once NEXT_PUBLIC_WHATSAPP_NUMBER is set) */
+.wa-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; background: #25D366; color: #06230f; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.wa-fab:hover { background: #20bd5a; }
+@media (max-width: 480px) { .wa-fab span { display: none; } .wa-fab { padding: 14px; } }

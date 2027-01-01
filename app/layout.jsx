@@ -1,3 +1,4 @@
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { Inter, Hanken_Grotesk, Doto } from "next/font/google";
 import "./globals.css";
 import CursorFx from "@/components/CursorFx";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
       <body>
         <CursorFx />
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );
